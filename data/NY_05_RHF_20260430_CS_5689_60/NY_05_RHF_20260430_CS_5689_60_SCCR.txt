@@ -1,0 +1,34 @@
+REPORT OF CHANNEL CONDITIONS 400 FEET WIDE OR GREATER                                                     05-01-2026
+
+To: Navigation Interests                                                   From: US Army Corps of Engineers, New York District
+                                                                                 Surveys and Mapping Branch
+                                                                                 Jersey City, NJ 07305
+-------------------------------------------------------------------------------------------------------------------------
+RIVER/HARBOR NAME AND STATE                                                                 MINIMUM DEPTHS IN EACH
+RED_HOOK_FLATS_ANCHORAGE                                                                    1/4 WIDTH OF CHANNEL
+NEW YORK                                                                                    ENTERING FROM SEAWARD
+-------------------------------------------------------------------------------------------------------------------------
+                                                                                        LEFT     LEFT    RIGHT     RIGHT
+                                                                AUTHORIZED PROJECT     OUTSIDE  INSIDE   INSIDE   OUTSIDE
+NAME OF CHANNEL                                     DATE OF    WIDTH  LENGTH  DEPTH    QUARTER  QUARTER  QUARTER  QUARTER
+                                                    SURVEY     (feet) (miles) (feet)   (feet)   (feet)   (feet)   (feet)
+-------------------------------------------------------------------------------------------------------------------------
+RED_HOOK_FLATS_ANCHORAGE                                           0
+Reach_A                                             04-30-2026  3060     0.4   45.0  44.9/100 44.5/100 44.2/100 43.9/100
+Reach ID  NY_05_RHF_1
+RED_HOOK_FLATS_ANCHORAGE                                        3060
+Reach_B                                             04-30-2026  4620     0.5   40.0  42.9/100 39.4/100 39.4/100 39.8/100
+Reach ID  NY_05_RHF_2
+RED_HOOK_FLATS_ANCHORAGE                                        4620
+Reach_C                                             04-30-2026  3310     1.5   35.0  41.3/100 36.5/100 34.0/100 30.0/100
+Reach ID  NY_05_RHF_3
+-------------------------------------------------------------------------------------------------------------------------
+NOTES
+REPORT GENERATED USING MAPPING DATASET
+SURVEY NAME NY_05_RHF_20260430_CS_5689_60
+
+
+
+
+-------------------------------------------------------------------------------------------------------------------------
+

@@ -1,0 +1,26 @@
+services:
+  martin:
+    image: ghcr.io/maplibre/martin:1.16.1
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./docker/martin/config.yml:/config/config.yml:ro
+    command:
+      - "--config" 
+      - "/config/config.yml"
+    depends_on:
+      - db
+
+  db:
+    platform: linux/amd64
+    image: postgis/postgis:17-3.5-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - ./docker/postgis/pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"

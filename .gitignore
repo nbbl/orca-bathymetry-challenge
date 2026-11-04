@@ -1,0 +1,7 @@
+.DS_STORE
+docker/postgis/pg_data/**
+.vscode/**
+.venv/**
+**/*.pyc
+**/*-checkpoint.ipynb
+**/*-checkpoint.py

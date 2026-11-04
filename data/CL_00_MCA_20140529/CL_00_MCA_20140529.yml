@@ -1,0 +1,9 @@
+survey:
+  crs: "ESRI:102726"
+proc_params:
+  depth_sign: 1.
+  depth_levels:
+    [1, 2, 5, 10, 15, 20, 25, 30, 40, 50, 70, 80]
+  grid_resolution: 100.0
+  max_point_dist: 1050.0 
+  smooth: 6.0

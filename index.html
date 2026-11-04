@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bathymetry Viewer</title>
+  <link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet">
+  <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+  <style>
+    html,
+    body,
+    #map {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="map"></div>
+  <script>
+    const map = new maplibregl.Map({
+      container: "map",
+      style: "https://tiles.openfreemap.org/styles/positron",
+      center: [-74.0, 40.7],
+      zoom: 10
+    });
+
+    map.addControl(new maplibregl.NavigationControl());
+
+    map.on("load", () => {
+      map.addSource("contour_polygons", {
+        type: "vector",
+        url: "http://localhost:3000/contour_polygons"
+      });
+
+      map.addSource("contour_lines", {
+        type: "vector",
+        url: "http://localhost:3000/contour_lines"
+      });
+
+      map.addLayer({
+        id: "contour-fill",
+        type: "fill",
+        source: "contour_polygons",
+        "source-layer": "contour_polygons",
+        paint: {
+          "fill-color": [
+            "interpolate",
+            ["linear"],
+            ["get", "depth"],
+            0, "#eff8ff",
+            2, "#deebf7",
+            5, "#c6dbef",
+            10, "#b3d5eb",
+            15, "#9ecae1",
+            20, "#85bedb",
+            25, "#6baed6",
+            30, "#5ba3d0",
+            40, "#4292c6",
+            50, "#3182bd",
+            70, "#2171b5",
+            80, "#1764ab",
+            90, "#08519c",
+            100, "#084594",
+            200, "#083c82",
+            500, "#06306b",
+            1000, "#041f4a"
+          ],
+          "fill-opacity": 0.5,
+          "fill-outline-color": "#006064",
+        },
+        layout: {
+          "fill-sort-key": ["get", "depth"],
+        }
+      });
+
+      map.addLayer({
+        id: "contour-depth-labels",
+        type: "symbol",
+        source: "contour_lines",
+        "source-layer": "contour_lines",
+        layout: {
+          "symbol-placement": "line",
+          "symbol-spacing": 200,
+          "text-size": 11,
+          "text-font": ["Open Sans Regular"],
+          "text-rotation-alignment": "map",
+          "text-keep-upright": true,
+          "text-allow-overlap": false,
+          "icon-allow-overlap": false,
+          "text-ignore-placement": false,
+          'text-field': [
+            'concat',
+            ['number-format', ['get', 'depth'], {}],
+            'm'
+          ],
+        },
+        paint: {
+          "text-color": "#083c82",
+          "text-halo-color": "#ffffff",
+          "text-halo-width": 1.5
+        }
+
+      });
+    });
+  </script>
+</body>
+
+</html>

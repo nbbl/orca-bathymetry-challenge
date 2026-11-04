@@ -1,0 +1,17 @@
+# NOTE: Disable caching and set low reload interval
+# to serve (re)created tables almost immediately.
+# Skipping automatic bounds computation shows newly
+# imported geometry outside of previous bounds without
+# requiring a restart.
+postgres:
+  connection_string: postgres://postgres:password@db/db
+  reload_interval: 5s
+  auto_bounds: skip
+  auto_publish:
+    tables:
+      from_schemas:
+        - public
+cache:
+  tile_expiry: 3s
+cache_control: no-cache
+web_ui: enableforall
